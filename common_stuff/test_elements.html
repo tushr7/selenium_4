@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Selenium Test Elements</title>
+  <style>
+    body { font-family: sans-serif; padding: 16px; }
+    section { margin-bottom: 20px; padding: 12px; border: 1px solid #ccc; }
+    #scroll-target { margin-top: 800px; padding: 12px; background: #eef; }
+    #drag-area { width: 200px; height: 120px; border: 2px dashed #666; display: flex; align-items: center; justify-content: center; }
+    #draggable { width: 80px; height: 40px; background: #cfe; border: 1px solid #4a4; cursor: grab; display: flex; align-items: center; justify-content: center; }
+    iframe { width: 100%; height: 120px; border: 1px solid #888; }
+  </style>
+</head>
+<body>
+  <h1>Test Page for Selenium Exercises</h1>
+
+  <section id="clicks">
+    <h2>Clicks</h2>
+    <button id="single-click">Single Click</button>
+    <button id="double-click" ondblclick="this.dataset.clicked='yes'">Double Click Me</button>
+    <label>
+      <input type="checkbox" id="checkbox-toggle" />
+      Toggle Checkbox
+    </label>
+  </section>
+
+  <section id="screenshots">
+    <h2>Screenshots</h2>
+    <p id="screenshot-text">Use this area to test full-page or element screenshots.</p>
+  </section>
+
+  <section id="waits">
+    <h2>Waits</h2>
+    <button id="reveal-btn" onclick="setTimeout(()=>document.getElementById('revealed').style.display='inline', 1500)">Reveal Text</button>
+    <span id="revealed" style="display:none;">Now you see me.</span>
+  </section>
+
+  <section id="scrolls">
+    <h2>Scrolls</h2>
+    <p>Scroll down to find the target element below.</p>
+    <div id="scroll-target">Scroll target</div>
+  </section>
+
+  <section id="alerts">
+    <h2>Alerts</h2>
+    <button id="alert-btn" onclick="alert('Simple alert')">Alert</button>
+    <button id="confirm-btn" onclick="confirm('Confirm?')">Confirm</button>
+    <button id="prompt-btn" onclick="prompt('Enter value')">Prompt</button>
+  </section>
+
+  <section id="cookies">
+    <h2>Cookies</h2>
+    <button id="set-cookie" onclick="document.cookie='selenium_test=ok; path=/';">Set Cookie</button>
+    <button id="read-cookie" onclick="document.getElementById('cookie-display').textContent=document.cookie;">Read Cookie</button>
+    <div id="cookie-display">Cookies will appear here.</div>
+  </section>
+
+  <section id="frames">
+    <h2>Frames</h2>
+    <iframe id="sample-frame" srcdoc="<p id='frame-text'>Inside frame</p>"></iframe>
+  </section>
+
+  <section id="windows-tabs">
+    <h2>Windows & Tabs</h2>
+    <a id="new-tab" href="about:blank" target="_blank" rel="noopener">Open Blank Tab</a>
+    <button id="new-window" onclick="window.open('about:blank','_blank','width=400,height=300')">Open Small Window</button>
+  </section>
+
+  <section id="locators">
+    <h2>Locators</h2>
+    <input id="by-id" name="byName" class="by-class" data-test="by-data" placeholder="Locate me" />
+    <a href="#locators" title="by-title">Link Title</a>
+  </section>
+
+  <section id="actions">
+    <h2>Actions</h2>
+    <div id="drag-area">Drop zone</div>
+    <div id="draggable" draggable="true">Drag me</div>
+  </section>
+
+  <section id="exceptions-errors">
+    <h2>Exceptions & Errors</h2>
+    <button id="detach-btn" onclick="this.remove();">Remove Me (stale)</button>
+    <button id="hidden-btn" style="display:none;">Hidden Button</button>
+  </section>
+
+  <section id="logs">
+    <h2>Logs</h2>
+    <button id="console-log" onclick="console.log('console log message'); console.error('console error message');">Write to Console</button>
+  </section>
+  <section id="file-upload-download">
+    <h2>File Upload &amp; Download</h2>
+    <div>
+      <label for="file-input">Upload File:</label>
+      <input type="file" id="file-input" />
+      <span id="file-upload-status"></span>
+    </div>
+    <div style="margin-top:1em;">
+      <a id="download-link" href="data:text/plain;charset=utf-8,Example%20file%20content%20for%20downloadaaaaaaaaaaaaaaaaaaaaaaaaaasddddddddddddddddddf." download="example.txt">
+        Download Example File
+      </a>
+    </div>
+  </section>
+  <section>
+    <div>
+     <p><b>Right Paths</b></p> 
+      <p><b>Left Grid</b></p>
+     <p><b>Capabilities</b></p> 
+    <p><b>THE $END</b></p>  
+    </div>
+  </section>
+  <script>
+    // File upload preview/status
+    document.getElementById('file-input').addEventListener('change', function (e) {
+      const file = e.target.files[0];
+      const status = document.getElementById('file-upload-status');
+      if (file) {
+        status.textContent = `Selected: ${file.name}, size: ${file.size} bytes`;
+      } else {
+        status.textContent = '';
+      }
+    });
+  </script>
+
+  <script>
+    // Basic click handlers
+    document.getElementById('single-click').addEventListener('click', () => {
+      document.getElementById('screenshot-text').textContent = 'Button clicked';
+    });
+
+    // Simple drag events to test action chains
+    const drag = document.getElementById('draggable');
+    const dragArea = document.getElementById('drag-area');
+    drag.addEventListener('dragstart', e => e.dataTransfer.setData('text/plain', 'dragging'));
+    dragArea.addEventListener('dragover', e => e.preventDefault());
+    dragArea.addEventListener('drop', e => {
+      e.preventDefault();
+      dragArea.appendChild(drag);
+      dragArea.style.background = '#efe';
+    });
+  </script>
+</body>
+</html>
+
+
+
+
